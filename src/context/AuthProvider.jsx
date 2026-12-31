@@ -80,7 +80,7 @@ export default function AuthProvider({ children }) {
     } catch (err) {
       const message = errorMessage(err, 'Could not sign you in. Please try again.')
       setError(message)
-      throw new Error(message)
+      throw new Error(message, { cause: err })
     }
   }, [])
 
@@ -96,7 +96,7 @@ export default function AuthProvider({ children }) {
     } catch (err) {
       const message = errorMessage(err, 'Could not create your driver account. Please try again.')
       setError(message)
-      throw new Error(message)
+      throw new Error(message, { cause: err })
     }
   }, [])
 
@@ -122,7 +122,7 @@ export default function AuthProvider({ children }) {
     } catch (err) {
       const message = errorMessage(err, 'Could not save your profile. Please try again.')
       setError(message)
-      throw new Error(message)
+      throw new Error(message, { cause: err })
     }
   }, [])
 
@@ -135,7 +135,7 @@ export default function AuthProvider({ children }) {
     } catch (err) {
       const message = errorMessage(err, 'Could not update your profile. Please try again.')
       setError(message)
-      throw new Error(message)
+      throw new Error(message, { cause: err })
     }
   }, [])
 
@@ -145,7 +145,7 @@ export default function AuthProvider({ children }) {
       setProfile((current) => (current ? fresh : current))
       return fresh
     } catch (err) {
-      throw new Error(errorMessage(err, 'Could not refresh your profile.'))
+      throw new Error(errorMessage(err, 'Could not refresh your profile.'), { cause: err })
     }
   }, [])
 
