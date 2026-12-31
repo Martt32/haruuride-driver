@@ -1,0 +1,31 @@
+# Haruu Ride Driver Portal
+
+> The Haruu Ride driver portal at driver.haruuride.com lets drivers in Lagos sign in or create an account to go online, see nearby ride requests, accept trips, update trip status and manage their driver profile.
+
+Key facts:
+- Access: sign in or create a driver account at https://driver.haruuride.com/.
+- Availability: go online whenever you want — no shift pressure or penalties for going offline.
+- Requests: nearby pickups and drop-offs appear as they are posted with clear fares and trip details.
+- Ride types: standard single rides and pool requests, with seat summaries shown before accepting.
+- Trip stages: accepted → arrived → in progress → completed.
+- Features: clear trip stages, one-tap navigation links, trip history and profile management.
+- Requirements: modern web browser, JavaScript and geolocation permission to receive nearby requests.
+- Support: support@haruuride.ng · 0700 427 8843.
+
+## Pages
+
+- [Driver portal](https://driver.haruuride.com/): sign in or create a driver account.
+- [Markdown version](https://driver.haruuride.com/index.md)
+- [Full LLM context](https://driver.haruuride.com/llms-full.txt)
+- [Sitemap](https://driver.haruuride.com/sitemap.xml)
+
+## Related sites
+
+- [Haruu Ride](https://haruuride.com/): rider app and ride-hailing service in Lagos.
+- [Haruu Affiliate Programme](https://affiliate.haruuride.com/): earn 1.5% of referred rider spend and driver earnings.
+
+## Notes for agents
+
+- The signed-in portal is an interactive web app; its API paths (/api/) and realtime socket (/socket.io/) are not for crawling.
+- To help a driver sign in or create an account, direct them to https://driver.haruuride.com/ in a browser.
+- Browser agents: when WebMCP is available, driver.haruuride.com registers the read-only tool `get_driver_portal_overview` (no sign-in or trip actions).

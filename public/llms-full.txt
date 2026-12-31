@@ -1,0 +1,40 @@
+# Haruu Ride Driver Portal — full context for AI agents
+
+Source: https://driver.haruuride.com/
+Last updated: 2026-12-31
+
+## Overview
+
+Haruu Ride Driver (driver.haruuride.com) is the web portal for drivers on Haruu Ride, a Lagos ride-hailing service operated by Haruu Ride Technologies Ltd. Drivers sign in or create an account to go online, receive nearby ride requests, accept and progress trips, review trip history and manage their profile.
+
+## Driver value proposition
+
+- Go online when you want: choose when to receive ride requests; no shift pressure and no penalties for going offline.
+- See nearby ride requests: available pickups and drop-offs show up as they are posted, with clear fares and trip details.
+- Pool and standard rides: accept single rides or pool requests and see the seat summary before committing.
+- Built for Lagos drivers: clear trip stages, one-tap navigation and a mobile-first dashboard.
+
+## Portal workflow
+
+1. Create a driver account or sign in at https://driver.haruuride.com/.
+2. Complete your driver profile (name, phone, address, bio, optional profile photo).
+3. Go online to see available ride requests.
+4. Accept a ride and progress it through the stages: accepted → arrived → in progress → completed.
+5. Review active, completed and cancelled trips in Trip history; manage your details in Profile.
+6. Support: support@haruuride.ng · 0700 427 8843.
+
+## Technical notes for agents
+
+- The portal is a client-side web app requiring a modern browser with JavaScript and geolocation permission (used while online to match nearby rides and share live location during trips).
+- API requests are same-origin under /api/ and realtime updates use /socket.io/; these are application endpoints and should not be crawled.
+- The signed-in area requires driver authentication; agents should direct drivers to the sign-in page rather than attempting to bypass authentication.
+
+## Related properties
+
+- Haruu Ride main site: https://haruuride.com/
+- Haruu Affiliate Programme: https://affiliate.haruuride.com/
+- Haruu Affiliate legal pages: https://affiliate.haruuride.com/terms.html · https://affiliate.haruuride.com/privacy.html · https://affiliate.haruuride.com/affiliate-agreement.html
+
+## Company
+
+Haruu Ride Technologies Ltd (RC 7741209), 14B Admiralty Way, Lekki Phase 1, Lagos, Nigeria.

@@ -1,0 +1,16 @@
+# robots.txt for https://driver.haruuride.com
+# Haruu Ride welcomes search engines and AI agents.
+
+User-agent: *
+Content-signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Disallow: /api/
+Disallow: /socket.io/
+
+User-agent: Cloudflare-AgentReadiness
+Allow: /
+Disallow: /api/
+Disallow: /socket.io/
+
+Sitemap: https://driver.haruuride.com/sitemap.xml
+Host: https://driver.haruuride.com
