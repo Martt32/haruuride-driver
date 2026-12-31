@@ -5,7 +5,7 @@
 let currentToken = null
 
 export function setAuthToken(token) {
-  currentToken = typeof token === 'string' && token ? token : null
+  currentToken = typeof token === 'string' && token.trim() ? token : null
 }
 
 export function getAuthToken() {
@@ -14,4 +14,10 @@ export function getAuthToken() {
 
 export function clearAuthToken() {
   currentToken = null
+}
+
+export default {
+  setAuthToken,
+  getAuthToken,
+  clearAuthToken,
 }

@@ -39,6 +39,15 @@
  * @property {Date|string|number|{_seconds?:number,seconds?:number}} [createdAt]
  * @property {Date|string|number|{_seconds?:number,seconds?:number}} [updatedAt]
  *
+ * @typedef {Object} DriverStats
+ * @property {number} totalTrips
+ * @property {number} completedTrips
+ * @property {number} cancelledTrips
+ * @property {number} activeTrips
+ * @property {number} todayCompleted
+ * @property {number} completedFare
+ * @property {number} todayFare
+ *
  * @typedef {{ lat: number, lng: number }} LatLng
  */
 
