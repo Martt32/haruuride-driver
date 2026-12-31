@@ -125,8 +125,8 @@ a:hover {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: linear-gradient(145deg, #12cf68 0%, var(--brand-deep) 100%);
-  box-shadow: 0 6px 16px rgba(6, 122, 63, 0.24);
+  background: #005a37;
+  box-shadow: 0 6px 16px rgba(0, 90, 55, 0.26);
 }
 
 .brand-mark__text {
