@@ -2,7 +2,7 @@
 # Haruu Ride welcomes search engines and AI agents.
 
 User-agent: *
-Content-signal: search=yes, ai-input=yes, ai-train=yes
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /api/
 Disallow: /socket.io/
