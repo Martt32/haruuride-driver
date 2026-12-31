@@ -96,7 +96,7 @@ export default function CompleteProfilePage() {
           </h1>
           <p className="onboarding-lead">
             Add your phone number and service address before you go online. Riders and dispatch need a way to
-            reach you, and we use your base address to match nearby requests.
+            reach you, and your service area helps us understand where you drive.
           </p>
           <ul className="onboarding-points">
             <li>

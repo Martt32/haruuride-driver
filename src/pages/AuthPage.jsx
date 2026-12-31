@@ -114,7 +114,7 @@ export default function AuthPage() {
           <span className="auth-hero__eyebrow">driver.haruuride.com</span>
           <h1 className="auth-hero__title">Drive with Haruu Ride</h1>
           <p className="auth-hero__lead">
-            Your driver dashboard for ride requests, active trips, and earnings visibility across Lagos.
+            Your driver dashboard for ride requests, active trips, and completed fares across Lagos.
           </p>
           <ul className="auth-hero__points">
             {HERO_POINTS.map((point) => {

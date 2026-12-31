@@ -115,10 +115,22 @@ function RideRoute({ pickup, destination }) {
 
 function NavigateButton({ place, label }) {
   const url = buildNavigationUrl(place)
+  if (!url) {
+    return (
+      <span
+        className="btn btn--secondary btn--sm ride-route__nav is-disabled"
+        aria-disabled="true"
+        title={`No address or coordinates available for the ${label}`}
+      >
+        <Navigation size={15} aria-hidden="true" />
+        <span>Navigate</span>
+      </span>
+    )
+  }
   return (
     <a
       className="btn btn--secondary btn--sm ride-route__nav"
-      href={url || '#'}
+      href={url}
       target="_blank"
       rel="noreferrer"
       aria-label={`Navigate to ${label}`}
@@ -162,7 +174,7 @@ function ActiveRidePanel({
         </div>
         <div className="active-ride__meta">
           <span className="badge badge--type">{rideTypeLabel(ride)}</span>
-          <span className="active-ride__id">#{shortRideId(ride.rideId)}</span>
+          <span className="active-ride__id">{shortRideId(ride.rideId)}</span>
           <span className="active-ride__fare">{formatNaira(fare)}</span>
         </div>
       </div>
@@ -288,7 +300,8 @@ function RequestCard({ ride, disabled, accepting, onAccept }) {
   const fare = rideFare(ride)
   const seats = rideSeatSummary(ride)
   const isPool = ride.type === 'pool'
-  const distance = Number(ride.distance)
+  const rawDistance = ride.distance
+  const distance = rawDistance === null || rawDistance === undefined ? NaN : Number(rawDistance)
 
   return (
     <article className="request-card">
@@ -302,7 +315,7 @@ function RequestCard({ ride, disabled, accepting, onAccept }) {
           ) : null}
         </div>
         <div className="request-card__meta">
-          <span className="request-card__id">#{shortRideId(ride.rideId)}</span>
+          <span className="request-card__id">{shortRideId(ride.rideId)}</span>
           <span className="request-card__time">
             <Clock size={13} aria-hidden="true" /> {formatRelativeTime(ride.createdAt)}
           </span>
@@ -450,7 +463,16 @@ export default function DrivePage() {
 
     const handleLocationError = (err) => {
       if (cancelled) return
-      setLocationError(errorText(err, 'Location access failed. Enable location permissions to share your position.'))
+      const message = errorText(err, 'Location access failed. Enable location permissions to share your position.')
+      setLocationError(message)
+      if (/permission was denied/i.test(message)) {
+        // Without location permission the driver cannot receive nearby requests, so go offline honestly.
+        setLocation(null)
+        setLocationStatus('Location sharing off')
+        setSocketStatus('disconnected')
+        setOnline(false)
+        return
+      }
       setLocationStatus('Location issue')
     }
 
@@ -652,10 +674,8 @@ export default function DrivePage() {
         <div className="status-chip">
           <LocateFixed size={15} aria-hidden="true" />
           <span>
-            {online
-              ? location
-                ? `Location sharing on${locationAccuracy}`
-                : locationStatus
+            {online && location && !locationError
+              ? `Location sharing on${locationAccuracy}`
               : locationStatus}
           </span>
         </div>

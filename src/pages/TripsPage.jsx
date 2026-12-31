@@ -91,7 +91,7 @@ function TripCard({ ride }) {
           ) : null}
         </div>
         <div className="trip-card__meta">
-          <span className="trip-card__id">#{shortRideId(ride.rideId)}</span>
+          <span className="trip-card__id">{shortRideId(ride.rideId)}</span>
           <span className="trip-card__date">
             <Clock size={13} aria-hidden="true" /> {formatDateTime(ride.updatedAt || ride.createdAt)}
           </span>
@@ -234,7 +234,7 @@ export default function TripsPage({ onNavigateDrive }) {
           <div className="active-banner__text">
             <strong>You have an active trip</strong>
             <span>
-              #{shortRideId(activeRide.rideId)} · {rideStatusLabel(activeRide.status)} — manage it from the Drive tab.
+              {shortRideId(activeRide.rideId)} · {rideStatusLabel(activeRide.status)} — manage it from the Drive tab.
             </span>
           </div>
           <button type="button" className="btn btn--primary btn--sm" onClick={onNavigateDrive}>

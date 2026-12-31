@@ -303,9 +303,11 @@ a:hover {
   transform: translateY(1px);
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn.is-disabled {
   opacity: 0.58;
   cursor: not-allowed;
+  pointer-events: none;
 }
 
 .btn--sm {
