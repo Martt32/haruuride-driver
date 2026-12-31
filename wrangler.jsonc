@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "haruuride-driver",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-31",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "driver.haruuride.com",
+      "custom_domain": true
+    }
+  ]
+}
