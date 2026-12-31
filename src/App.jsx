@@ -22,9 +22,20 @@ function LoadingSplash() {
   )
 }
 
+function SignedInPortal() {
+  const [activeTab, setActiveTab] = useState('drive')
+
+  return (
+    <AppShell activeTab={activeTab} onTabChange={setActiveTab}>
+      {activeTab === 'drive' && <DrivePage />}
+      {activeTab === 'trips' && <TripsPage onNavigateDrive={() => setActiveTab('drive')} />}
+      {activeTab === 'profile' && <ProfilePage />}
+    </AppShell>
+  )
+}
+
 function DriverPortal() {
   const { status, profile } = useAuth()
-  const [activeTab, setActiveTab] = useState('drive')
 
   if (status === 'loading') {
     return <LoadingSplash />
@@ -38,13 +49,8 @@ function DriverPortal() {
     return <CompleteProfilePage />
   }
 
-  return (
-    <AppShell activeTab={activeTab} onTabChange={setActiveTab}>
-      {activeTab === 'drive' && <DrivePage />}
-      {activeTab === 'trips' && <TripsPage onNavigateDrive={() => setActiveTab('drive')} />}
-      {activeTab === 'profile' && <ProfilePage />}
-    </AppShell>
-  )
+  // Remount the shell per driver so a fresh sign-in always starts on Drive.
+  return <SignedInPortal key={profile.uid || 'driver'} />
 }
 
 export default function App() {
