@@ -53,7 +53,7 @@ export async function apiRequest(path, { method = 'GET', body, auth = true } = {
     throw new ApiError(NETWORK_ERROR_MESSAGE, 0)
   }
 
-  let text = ''
+  let text
   try {
     text = typeof response.text === 'function' ? await response.text() : ''
   } catch {

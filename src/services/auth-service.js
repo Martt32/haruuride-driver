@@ -117,7 +117,7 @@ export async function signInDriver({ email, password } = {}) {
   try {
     credential = await signInWithEmailAndPassword(auth, cleanEmail, rawPassword)
   } catch (error) {
-    throw new Error(mapFirebaseAuthError(error))
+    throw new Error(mapFirebaseAuthError(error), { cause: error })
   }
 
   let token
@@ -126,7 +126,7 @@ export async function signInDriver({ email, password } = {}) {
   } catch (error) {
     await safeSignOut()
     clearAuthToken()
-    throw new Error(mapFirebaseAuthError(error))
+    throw new Error(mapFirebaseAuthError(error), { cause: error })
   }
 
   setAuthToken(token)
